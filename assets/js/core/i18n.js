@@ -25,7 +25,7 @@ class CyberI18nEngine {
 
         // Portal View Tabs
         tabHome: "🏠 Home",
-        tabCurriculum: "📚 Curriculum (19 Modules)",
+        tabCurriculum: "📚 Curriculum (20 Modules)",
         tabLabs: "🧪 Cyber Labs (6 Labs)",
         tabCtf: "🚩 CTF Arena (8 Challenges)",
         tabMitre: "🦅 MITRE ATT&CK",
@@ -47,7 +47,7 @@ class CyberI18nEngine {
         landingPill: "🛡️ CYBEROPS ACADEMY • CYBERSECURITY STUDY PLATFORM",
         landingHeadlineMain: "One platform.",
         landingHeadlineHighlight: "Total mastery.",
-        landingSubtitle: "A cybersecurity & network defense study platform built around the MIAGE / FEDE curriculum — 19 academic modules, in-browser live labs, CTF arena, MITRE ATT&CK matrix, crisis wargames, and multi-model AI.",
+        landingSubtitle: "A cybersecurity & network defense study platform built around the MIAGE / FEDE curriculum — 20 academic modules (19 FEDE + 1 bridge), in-browser live labs, a 100-question practice bank, CTF arena, MITRE ATT&CK matrix, crisis wargames, and multi-model AI.",
         btnLaunchApp: "🚀 Launch Command Center",
         btnExploreLabs: "🧪 Explore Cyber Labs",
         trustFede: "Independent Study Platform",
@@ -122,7 +122,7 @@ class CyberI18nEngine {
         explainTag: "Academic & Hands-on Pedagogy",
         explainTitle: "What is CyberOps Academy?",
         explainSub: "A comprehensive, 100% interactive study environment built around the MIAGE / FEDE cybersecurity curriculum.",
-        pillar1Title: "19-Module Syllabus",
+        pillar1Title: "20-Module Syllabus",
         pillar1Desc: "Structured study program covering Linux/Windows systems, Cisco networks, Cryptography, DevSecOps, and ISO 27001 governance.",
         pillar2Title: "6 In-Browser Virtual Labs",
         pillar2Desc: "Real-world Wireshark packet captures, SQL injection sandboxes, VLSM subnetting calculators, and cryptanalysis decoders with zero installation.",
@@ -203,7 +203,7 @@ class CyberI18nEngine {
         rankL6: "SecOps Commander",
 
         // Curriculum Filter Pills
-        filterAll: "All Modules (19)",
+        filterAll: "All Modules (20)",
         filterPhase1: "Phase 1: Foundations",
         filterPhase2: "Phase 2: Hardening",
         filterPhase3: "Phase 3: AppSec & SOC",
@@ -286,7 +286,7 @@ class CyberI18nEngine {
 
         // Portal View Tabs
         tabHome: "🏠 Accueil",
-        tabCurriculum: "📚 Programme (19 Modules)",
+        tabCurriculum: "📚 Programme (20 Modules)",
         tabLabs: "🧪 Laboratoires Cyber (6 Labs)",
         tabCtf: "🚩 Arène CTF (8 Défis)",
         tabMitre: "🦅 MITRE ATT&CK",
@@ -308,7 +308,7 @@ class CyberI18nEngine {
         landingPill: "🛡️ CYBEROPS ACADÉMIE • PLATEFORME D'ÉTUDE EN CYBERSÉCURITÉ",
         landingHeadlineMain: "Une plateforme.",
         landingHeadlineHighlight: "Maîtrise totale.",
-        landingSubtitle: "Une plateforme d'étude en cybersécurité et défense réseau basée sur le programme MIAGE / FEDE — 19 modules académiques, laboratoires pratiques, arène CTF, matrice MITRE ATT&CK, wargames de crise et IA multi-modèles.",
+        landingSubtitle: "Une plateforme d'étude en cybersécurité et défense réseau basée sur le programme MIAGE / FEDE — 20 modules académiques (19 FEDE + 1 passerelle), laboratoires pratiques, banque de 100 questions, arène CTF, matrice MITRE ATT&CK, wargames de crise et IA multi-modèles.",
         btnLaunchApp: "🚀 Lancer le Centre de Commandement",
         btnExploreLabs: "🧪 Explorer les Laboratoires",
         trustFede: "Plateforme d'étude indépendante",
@@ -383,7 +383,7 @@ class CyberI18nEngine {
         explainTag: "Pédagogie Académique & Pratique",
         explainTitle: "Qu'est-ce que CyberOps Academy ?",
         explainSub: "Un environnement d'apprentissage complet et 100% interactif basé sur le programme de cybersécurité MIAGE / FEDE.",
-        pillar1Title: "Syllabus de 19 Modules",
+        pillar1Title: "Syllabus de 20 Modules",
         pillar1Desc: "Programme d'étude structuré couvrant Systèmes Linux/Windows, Réseaux Cisco, Cryptographie, DevSecOps et Gouvernance ISO 27001.",
         pillar2Title: "6 Laboratoires Virtuels en Navigateur",
         pillar2Desc: "Captures de trames Wireshark, bac à sable d'injections SQL, calculateurs de sous-réseaux VLSM et décodeurs cryptographiques sans aucune installation.",
@@ -464,7 +464,7 @@ class CyberI18nEngine {
         rankL6: "Commandant SecOps",
 
         // Curriculum Filter Pills
-        filterAll: "Tous les Modules (19)",
+        filterAll: "Tous les Modules (20)",
         filterPhase1: "Phase 1 : Fondations",
         filterPhase2: "Phase 2 : Durcissement",
         filterPhase3: "Phase 3 : AppSec & SOC",

@@ -57,6 +57,7 @@ require('../assets/js/data/career_data.js');
 require('../assets/js/data/cheatsheets_data.js');
 require('../assets/js/data/badges_data.js');
 require('../assets/js/data/glossary_data.js');
+require('../assets/js/data/subnetting_data.js');
 
 // 3. Components & Labs
 require('../assets/js/components/ctf_engine.js');
@@ -85,7 +86,24 @@ function assert(condition, message) {
 }
 
 // Check Curriculum Modules
-assert(window.CURRICULUM_DATA && window.CURRICULUM_DATA.length === 19, "19 Curriculum modules loaded");
+assert(window.CURRICULUM_DATA && window.CURRICULUM_DATA.length === 20, "20 Curriculum modules loaded (19 FEDE + 1 bridge)");
+const bridgeModule = window.CURRICULUM_DATA.find(m => m.id === "bridge-networks");
+assert(bridgeModule && bridgeModule.num === 0, "Bridge module for developers is present");
+assert(bridgeModule && bridgeModule.chapters.length === 6, "Bridge module has 6 chapters");
+assert(bridgeModule && bridgeModule.practicalLabs.length === 6, "Bridge module has 6 practical labs");
+assert(bridgeModule && bridgeModule.quiz.length === 10, "Bridge module has a 10-question QCM");
+
+// Check Expanded Exam Bank & Subnetting Drills
+assert(window.ExamQuestionBank && window.ExamQuestionBank.length === 100, "100 exam questions loaded");
+window.ExamQuestionBank.forEach(q => {
+  assert(q.id && q.category && q.question && q.options.length === 4, `Exam question ${q.id} has 4 options`);
+  assert(Number.isInteger(q.correct) && q.correct >= 0 && q.correct < 4, `Exam question ${q.id} has a valid correct index`);
+  assert(q.explanation && q.explanation.length > 20, `Exam question ${q.id} has an explanation`);
+});
+assert(window.SubnettingDrills && window.SubnettingDrills.length === 50, "50 subnetting drills loaded");
+window.SubnettingDrills.forEach(d => {
+  assert(d.id && d.ip && Number.isInteger(d.cidr) && d.cidr >= 8 && d.cidr <= 32, `Subnetting drill ${d.id} has a valid IPv4/CIDR pair`);
+});
 
 // Check CTF Challenges
 assert(window.CtfChallengesData && window.CtfChallengesData.length === 8, "8 CTF challenges loaded");

@@ -520,7 +520,7 @@ class CyberPlatformApp {
   }
 
   getStats() {
-    const totalModules = window.CURRICULUM_DATA ? window.CURRICULUM_DATA.length : 19;
+    const totalModules = window.CURRICULUM_DATA ? window.CURRICULUM_DATA.length : 20;
     const completedList = window.CyberState ? window.CyberState.getCompletedModules() : [];
     const completedCount = completedList.length;
     const percent = totalModules > 0 ? Math.round((completedCount / totalModules) * 100) : 0;

@@ -12,6 +12,220 @@
 
 const CURRICULUM_DATA = [
   // -------------------------------------------------------------
+  // BRIDGE MODULE 0 : FROM SOFTWARE DEVELOPMENT TO NETWORKS
+  // Not part of the official FEDE syllabus. It prepares developers
+  // for Module 4 (Systems & Network Administration).
+  // -------------------------------------------------------------
+  {
+    id: "bridge-networks",
+    num: 0,
+    phase: 1,
+    phaseTitle: "Phase 1 : Foundations & Systems",
+    category: "Bridge · Networks for Developers",
+    badge: "Bridge Module",
+    titleFr: "Réseaux pour développeurs : du code au paquet",
+    titleEn: "Networks for Developers: From Code to Packet",
+    durationHours: 20,
+    ects: 0,
+    summary: "A bridge for developers who can build an application but cannot explain what happens between the browser and the server. It starts from the request you already know and follows it down the stack: DNS, TCP, IP, Ethernet, and back. No prior network background is assumed. The goal is to read a packet capture, calculate a subnet, and explain why a request fails before opening the application logs.",
+    keyObjectives: [
+      "Map an HTTP request to the OSI and TCP/IP layers, including encapsulation and protocol data units.",
+      "Calculate IPv4 subnets (CIDR, VLSM), identify network, broadcast and usable ranges, and design a small addressing plan.",
+      "Explain switching, ARP and VLANs, and trace the path of a frame inside a local network.",
+      "Read TCP and UDP behaviour: 3-way handshake, flags, ports, retransmissions and resets.",
+      "Trace DNS, DHCP, HTTP and TLS resolution paths, and recognise their common failures.",
+      "Apply basic segmentation, NAT and firewall rules, then verify them with ping, dig, ss, nmap, tcpdump and Wireshark."
+    ],
+    chapters: [
+      {
+        title: "Chapter 1 : The Layered Model & Encapsulation",
+        points: [
+          "Why layering exists: each layer solves one problem and exposes a contract to the layer above.",
+          "OSI 7 layers versus TCP/IP 4 layers, and where HTTP, TLS, TCP, IP and Ethernet sit.",
+          "Encapsulation from application data to segment, packet, frame and bits; one header added at each step.",
+          "What a developer already controls (HTTP, JSON, headers) and what the network adds (ports, IP, MAC, checksums)."
+        ]
+      },
+      {
+        title: "Chapter 2 : IPv4 Addressing & Subnetting",
+        points: [
+          "A 32-bit address written in dotted decimal, with binary octets and the network/host split.",
+          "CIDR prefix, subnet mask, block size and the 2^(32-prefix) address count.",
+          "Network, broadcast and first/last usable host; VLSM and a small address plan.",
+          "Private ranges (RFC 1918), public addresses, default gateway, and where IPv6 differs."
+        ]
+      },
+      {
+        title: "Chapter 3 : Ethernet, ARP, Switching & VLANs",
+        points: [
+          "Ethernet frame, MAC address, unicast versus broadcast, and the frame check sequence.",
+          "ARP request and reply, the ARP cache, and gratuitous ARP.",
+          "Switch MAC address table, learning, flooding, and access versus trunk ports.",
+          "VLAN 802.1Q tagging, broadcast-domain isolation, inter-VLAN routing and STP loops."
+        ]
+      },
+      {
+        title: "Chapter 4 : TCP, UDP & Ports",
+        points: [
+          "TCP 3-way handshake, control flags, sequence numbers and acknowledgements.",
+          "Ports and sockets; common services on 22, 53, 80, 443, 3306 and 3389.",
+          "Retransmission, window size, MSS, and what a RST or a timeout actually tells you.",
+          "UDP use cases (DNS, DHCP, VoIP, QUIC) and when reliability is handled above the transport."
+        ]
+      },
+      {
+        title: "Chapter 5 : Name & Service Resolution",
+        points: [
+          "DNS hierarchy, recursive versus authoritative servers, A/AAAA/CNAME/MX/TXT records, TTL and caching.",
+          "DHCP DORA and lease lifetime; why a wrong gateway or DNS server breaks the internet for a host.",
+          "HTTP request/response, status codes, cookies, and the role of a forward or reverse proxy.",
+          "TLS handshake, certificate chain, SNI and HSTS."
+        ]
+      },
+      {
+        title: "Chapter 6 : Path Control & Verification",
+        points: [
+          "Routing table and longest prefix match; static routes, OSPF and BGP in one paragraph each.",
+          "NAT and PAT: SNAT, DNAT, port forwarding, and why P2P or VoIP needs STUN.",
+          "ACLs, stateful firewalls, DMZ design, IDS/IPS and network segmentation.",
+          "Reading a capture: capture versus display filters, follow TCP stream, DNS and TLS filters."
+        ]
+      }
+    ],
+    cheatSheet: [
+      {
+        desc: "Inspect interfaces, routes and listening ports (Linux)",
+        code: `ip -br a\nip r\nss -tulpn`
+      },
+      {
+        desc: "Resolve DNS and trace the path to a host",
+        code: `dig example.com +short\ndig example.com MX\ntraceroute -n example.com`
+      },
+      {
+        desc: "Check HTTP and TLS from the terminal",
+        code: `curl -v https://example.com\ncurl -I https://example.com\nopenssl s_client -connect example.com:443 -servername example.com`
+      },
+      {
+        desc: "Quick TCP scan and service detection",
+        code: `nmap -sS -p 22,80,443 192.168.1.10\nnmap -sV -p- 192.168.1.10`
+      },
+      {
+        desc: "Capture and filter traffic",
+        code: `tcpdump -i any -nn port 53\ntcpdump -i any -nn 'tcp[tcpflags] & tcp-syn != 0'`
+      },
+      {
+        desc: "Subnet math in Python",
+        code: `import ipaddress\nnet = ipaddress.ip_network("192.168.10.45/27", strict=False)\nprint(net.network_address, net.broadcast_address, net.num_addresses)\nprint(list(net.hosts())[0], list(net.hosts())[-1])`
+      },
+      {
+        desc: "Wireshark display filters worth memorising",
+        code: `tcp.flags.syn == 1 && tcp.flags.ack == 0\ndns.qry.name contains "example"\ntls.handshake.extensions_server_name == "example.com"\nhttp.request.method == "GET"`
+      }
+    ],
+    practicalLabs: [
+      {
+        title: "Lab 1 : Follow One Request End to End",
+        scenario: "Open the developer tools on a site you built, then reproduce the same request with dig, traceroute and curl -v. Note every layer the request crosses and one failure mode per layer (DNS, TCP, TLS, HTTP).",
+        deliverable: "A one-page trace with the four commands, the observed values and one failure you can now explain."
+      },
+      {
+        title: "Lab 2 : Paper Subnetting",
+        scenario: "Split 192.168.10.0/24 into four equal subnets, then split one of them into two /27s. Write the network address, broadcast address, usable range and host count for each.",
+        deliverable: "A table of five subnets, checked against the CIDR calculator and at least 10 practice drills."
+      },
+      {
+        title: "Lab 3 : Capture a Handshake, a DNS Query and a TLS Hello",
+        scenario: "Start a Wireshark capture, open a website, then isolate the TCP 3-way handshake, the DNS query and the TLS ClientHello. Read the SNI value and the first HTTP request.",
+        deliverable: "Three screenshots with the relevant fields highlighted and a short note on what each proves."
+      },
+      {
+        title: "Lab 4 : Two VLANs with a Trunk",
+        scenario: "In Packet Tracer or GNS3, build two VLANs on one switch, a trunk to a router, router-on-a-stick, and DHCP for both VLANs. Ping from one VLAN to the other.",
+        deliverable: "Device configuration and a successful cross-VLAN ping, plus the routing table entry that makes it work."
+      },
+      {
+        title: "Lab 5 : Serve DNS and DHCP with dnsmasq",
+        scenario: "On a Linux VM, install dnsmasq, serve a custom domain and hand out leases to a second VM. Query the name from the client and inspect the lease.",
+        deliverable: "The dnsmasq configuration, the dig output and the lease file entry."
+      },
+      {
+        title: "Lab 6 : Firewall, NAT and a DMZ",
+        scenario: "With pfSense, create WAN, LAN and DMZ interfaces. Publish one HTTPS service in the DMZ with NAT, keep a default-deny policy, and scan the WAN side with nmap before and after the rule.",
+        deliverable: "A rules table, the NAT entry and two scan results that show the difference."
+      }
+    ],
+    quiz: [
+      {
+        q: "Which OSI layer is responsible for logical addressing and routing between networks?",
+        options: ["Data Link", "Network", "Transport", "Session"],
+        answer: 1,
+        explanation: "Layer 3 (Network) carries IP addresses and makes routing decisions. Layer 2 uses MAC addresses inside a local network."
+      },
+      {
+        q: "What does ARP resolve on a local network?",
+        options: ["A domain name to an IP address", "An IP address to a MAC address", "A MAC address to a port number", "A port number to a process"],
+        answer: 1,
+        explanation: "ARP maps a known IPv4 address to the MAC address of the host that owns it, so the frame can be delivered on the local segment."
+      },
+      {
+        q: "How many usable host addresses does a /26 subnet provide?",
+        options: ["62", "64", "30", "126"],
+        answer: 0,
+        explanation: "A /26 leaves 6 host bits: 2^6 = 64 addresses, minus the network and broadcast addresses = 62 usable hosts."
+      },
+      {
+        q: "Which transport protocol is connection-oriented and guarantees ordered delivery?",
+        options: ["TCP", "UDP", "ICMP", "ARP"],
+        answer: 0,
+        explanation: "TCP establishes a session with a 3-way handshake, numbers segments and retransmits lost data. UDP is connectionless."
+      },
+      {
+        q: "Which port does DNS use by default for queries?",
+        options: ["53", "80", "123", "443"],
+        answer: 0,
+        explanation: "DNS uses UDP port 53 for normal queries and TCP port 53 for large responses or zone transfers."
+      },
+      {
+        q: "What does a stateful firewall track that a stateless ACL does not?",
+        options: ["Application payload contents", "Connection state", "MAC address tables", "Routing metrics"],
+        answer: 1,
+        explanation: "A stateful firewall keeps a connection table and allows return traffic for an established session without a separate inbound rule."
+      },
+      {
+        q: "Which Linux command lists listening TCP and UDP ports with their processes?",
+        options: ["ip a", "ss -tulpn", "dig", "traceroute"],
+        answer: 1,
+        explanation: "ss -tulpn shows TCP and UDP sockets in listening state, with the owning process when permissions allow it."
+      },
+      {
+        q: "What does NAT/PAT do at the edge of a private network?",
+        options: ["Encrypts all outbound traffic", "Translates private addresses and ports to a public address", "Assigns MAC addresses to new hosts", "Resolves domain names to IP addresses"],
+        answer: 1,
+        explanation: "PAT rewrites the private source address and source port to the public address and a unique port, then reverses the translation for return traffic."
+      },
+      {
+        q: "For the host 192.168.1.130/24, what is the broadcast address?",
+        options: ["192.168.1.0", "192.168.1.255", "192.168.1.128", "192.168.1.254"],
+        answer: 1,
+        explanation: "A /24 keeps the first three octets as the network. The last octet is the host part, so the broadcast is 192.168.1.255."
+      },
+      {
+        q: "What does TLS provide to an HTTP connection?",
+        options: ["Compression only", "Confidentiality, integrity and server authentication", "Routing and NAT", "MAC address filtering"],
+        answer: 1,
+        explanation: "TLS encrypts the channel, protects it against tampering, and validates the server certificate against a trusted CA."
+      }
+    ],
+    certifications: ["Cisco CCNA (network foundations)", "CompTIA Network+"],
+    careers: ["DevSecOps Engineer", "Junior SOC Analyst", "Junior Network Administrator"],
+    freeResources: [
+      { name: "Cisco Skills for All: Networking Basics", url: "https://skillsforall.com" },
+      { name: "Professor Messer: CompTIA Network+", url: "https://www.professormesser.com/network-plus/n10-009/n10-009-training-course/" },
+      { name: "Wireshark Sample Captures & Labs", url: "https://wiki.wireshark.org/SampleCaptures" }
+    ]
+  },
+
+  // -------------------------------------------------------------
   // PHASE 1 : FOUNDATIONS & SYSTEMS
   // -------------------------------------------------------------
   {

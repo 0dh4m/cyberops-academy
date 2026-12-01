@@ -4,11 +4,11 @@
 
 [![Author](https://img.shields.io/badge/Author-0dh4m-00E5FF?style=for-the-badge&logo=github&logoColor=white)](https://github.com/0dh4m)
 [![Stack](https://img.shields.io/badge/Stack-PHP%208%20%7C%20Vanilla%20JS%20%7C%20MySQL-0284c7?style=for-the-badge)](https://github.com/0dh4m/cyberops-academy)
-[![Modules](https://img.shields.io/badge/Curriculum-19%20Modules-FF0080?style=for-the-badge)](https://github.com/0dh4m/cyberops-academy)
+[![Modules](https://img.shields.io/badge/Curriculum-20%20Modules-FF0080?style=for-the-badge)](https://github.com/0dh4m/cyberops-academy)
 [![License](https://img.shields.io/badge/License-Proprietary-red?style=for-the-badge)](LICENSE)
 
 **An interactive cybersecurity study platform built around the MIAGE / FEDE cybersecurity curriculum.**
-19 academic modules, in-browser labs, a CTF arena, the MITRE ATT&CK matrix, SOC crisis wargames, and multi-provider AI assistance.
+20 academic modules (19 FEDE + 1 bridge), in-browser labs, a CTF arena, the MITRE ATT&CK matrix, SOC crisis wargames, and multi-provider AI assistance.
 
 [Features](#-features) • [Quick Start](#-quick-start) • [Project Structure](#-project-structure) • [Database](#-optional-php--mysql-backend) • [License](#-license)
 
@@ -20,13 +20,14 @@
 
 ## ✨ Features
 
-- 📚 **19-module curriculum** organised in 5 pedagogical phases, with syllabus, cheat sheets, QCM and per-module notes.
-- 🧪 **6 in-browser labs**: cryptography (Web Crypto AES-GCM / SHA-256), CIDR & subnetting, SQL injection sandbox, packet/handshake visualiser, password entropy, AI code & log scanner.
+- 📚 **20-module curriculum** (19 FEDE modules + 1 bridge module) organised in 5 pedagogical phases, with syllabus, cheat sheets, QCM and per-module notes.
+- 🌉 **Bridge module for developers**: 6 chapters, 6 labs and a QCM that connect HTTP, DNS, TCP, IP and Ethernet before Module 4.
+- 🧪 **6 in-browser labs**: cryptography (Web Crypto AES-GCM / SHA-256), CIDR & subnetting with a calculator and 50 practice drills, SQL injection sandbox, packet/handshake visualiser, password entropy, AI code & log scanner.
 - 🚩 **8 CTF challenges** with SHA-256 flag validation, hints and decoder tools.
 - 🦅 **MITRE ATT&CK navigator** with tactics, techniques, APT profiles and SIEM detection notes.
 - 🚨 **SOC crisis wargames** with multi-phase incident response scenarios.
 - 🧠 **Spaced-repetition flashcards**, 12 video-style tutorials and interactive career roadmaps.
-- 🏛️ **FEDE-style practice exam**: 10 randomized questions from a 12-question bank, 15-minute timer, printable practice certificate.
+- 🏛️ **FEDE-style practice exam**: 10 randomized questions from a 100-question bank, 15-minute timer, printable practice certificate.
 - 🤖 **Multi-provider AI mentor** (Gemini, Groq, OpenAI, OpenRouter, local Ollama) using your own API key.
 - 🌍 **Bilingual EN / FR** interface with local progress stored in `localStorage`.
 

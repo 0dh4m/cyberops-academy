@@ -245,6 +245,135 @@
 .legend-color.net { background: var(--neon-cyan); }
 .legend-color.host { background: var(--neon-green); }
 
+/* Subnetting Drill Mode */
+.subnet-mode-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.subnet-mode-btn {
+  background: rgba(6, 9, 17, 0.7);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  border-radius: var(--radius-pill, 999px);
+  padding: 8px 16px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.subnet-mode-btn:hover {
+  border-color: var(--neon-cyan);
+  color: var(--text-primary);
+}
+
+.subnet-mode-btn.active {
+  background: rgba(0, 240, 255, 0.12);
+  border-color: var(--neon-cyan);
+  color: var(--neon-cyan);
+}
+
+.subnet-drill-head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.subnet-drill-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.subnet-drill-stat strong {
+  color: var(--text-primary);
+  font-size: 1rem;
+  letter-spacing: 0;
+}
+
+.subnet-drill-head .cyber-btn {
+  margin-left: auto;
+}
+
+.subnet-drill-question {
+  background: rgba(3, 5, 8, 0.7);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--neon-cyan);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+.subnet-drill-input-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.subnet-drill-input-row .cyber-input {
+  flex: 1 1 260px;
+}
+
+.subnet-drill-feedback {
+  min-height: 24px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin-bottom: 12px;
+  color: var(--text-secondary);
+}
+
+.subnet-drill-feedback.ok {
+  color: var(--neon-green);
+}
+
+.subnet-drill-feedback.err {
+  color: var(--neon-amber, #ffb020);
+}
+
+.subnet-drill-feedback.warn {
+  color: var(--neon-cyan);
+}
+
+.subnet-drill-progress {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.subnet-drill-bar {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-green));
+  transition: width 0.3s ease;
+}
+
+.subnet-drill-note {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .subnet-drill-head .cyber-btn { margin-left: 0; }
+  .subnet-drill-input-row .cyber-btn { flex: 1 1 100%; }
+}
+
 /* SQL Injection Sandbox */
 .sqli-grid {
   display: grid;

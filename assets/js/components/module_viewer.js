@@ -7,7 +7,7 @@
 
 /**
  * CyberOps Academy - Module Viewer & Curriculum Controller
- * Renders the 19 European Bachelor modules and orchestrates the 6-tab deep inspection dossier.
+ * Renders the 19 FEDE modules plus the bridge module and orchestrates the 6-tab deep inspection dossier.
  */
 class ModuleViewer {
   constructor() {
@@ -100,6 +100,8 @@ class ModuleViewer {
       const secondaryTitle = isFr ? (m.titleEn || '') : m.titleFr;
       const exploreText = window.CyberI18n ? window.CyberI18n.t('exploreDossier') : 'Explore Syllabus, Labs & Cheat Sheet →';
       const completedLabel = isFr ? (isDone ? '✓ Validé' : '○ En cours') : (isDone ? '✓ Completed' : '○ In Progress');
+      const phaseBadge = m.num === 0 ? 'BRIDGE MODULE' : `PHASE ${m.phase} • ${m.ects} ECTS`;
+      const moduleLabel = m.num === 0 ? 'BRIDGE' : `MODULE ${String(m.num).padStart(2, '0')}`;
 
       const card = document.createElement("div");
       card.className = `module-card ${isDone ? 'module-completed' : ''} ${!isUnlocked ? 'module-locked' : ''}`;
@@ -118,7 +120,7 @@ class ModuleViewer {
 
       card.innerHTML = `
         <div class="card-header">
-          <div class="badge-phase">PHASE ${m.phase} • ${m.ects} ECTS</div>
+          <div class="badge-phase">${phaseBadge}</div>
           <div class="card-actions">
             ${isUnlocked ? `
               <button class="btn-check ${isDone ? 'checked' : ''}" title="${isDone ? 'Validated' : 'Mark as Completed'}" onclick="event.stopPropagation(); window.ModuleViewer.toggleComplete('${m.id}')">
@@ -133,7 +135,7 @@ class ModuleViewer {
         </div>
 
         <div class="card-body">
-          <div class="module-num-tag">MODULE 0${m.num}</div>
+          <div class="module-num-tag">${moduleLabel}</div>
           <h3 class="module-title-fr">${primaryTitle}</h3>
           <h4 class="module-title-en">${secondaryTitle}</h4>
           
@@ -207,10 +209,16 @@ class ModuleViewer {
     if (!modal) return;
 
     // Header metadata
-    document.getElementById("modal-module-tag").innerText = `MODULE ${mod.num < 10 ? '0' + mod.num : mod.num} • ${mod.phaseTitle.toUpperCase()}`;
+    const isBridge = mod.num === 0;
+    const moduleTag = isBridge
+      ? `BRIDGE MODULE • ${mod.phaseTitle.toUpperCase()}`
+      : `MODULE ${mod.num < 10 ? '0' + mod.num : mod.num} • ${mod.phaseTitle.toUpperCase()}`;
+    document.getElementById("modal-module-tag").innerText = moduleTag;
     document.getElementById("modal-module-title-fr").innerText = mod.titleFr;
     document.getElementById("modal-module-title-en").innerText = mod.titleEn;
-    document.getElementById("modal-badge-info").innerText = `${mod.badge} | ${mod.durationHours} Hours | ${mod.ects} ECTS Credits`;
+    document.getElementById("modal-badge-info").innerText = isBridge
+      ? `${mod.badge} | ${mod.durationHours} Hours | Not ECTS credited`
+      : `${mod.badge} | ${mod.durationHours} Hours | ${mod.ects} ECTS Credits`;
 
     this.updateModalActions();
     this.renderModalTabs(mod);

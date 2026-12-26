@@ -83,7 +83,7 @@ cyberops-academy/
 ├── database/                  # MySQL / PostgreSQL schemas + guide
 ├── deploy/                    # Dockerfile, docker-compose, nginx config
 ├── scripts/                   # Windows launcher + verification script
-├── .github/workflows/         # GitHub Pages deployment workflow
+├── .github/workflows/         # Runs the verification script on each push
 ├── vercel.json / netlify.toml / _headers
 ├── package.json
 └── README.md
@@ -105,7 +105,7 @@ The verifier checks that referenced assets and data files exist and that the Jav
 
 Pre-configured for:
 
-- **GitHub Pages** via `.github/workflows/deploy.yml`
+- **GitHub Pages**: static files, no build step
 - **Vercel** via `vercel.json`
 - **Netlify** via `netlify.toml`
 - **Cloudflare Pages** via `_headers`
